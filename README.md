@@ -71,10 +71,18 @@ jobs:
 | Rust target | Runner | Updater 平台键 |
 | --- | --- | --- |
 | `aarch64-apple-darwin` | `macos-15` | `darwin-aarch64` |
-| `x86_64-apple-darwin` | `macos-15-intel` | `darwin-x86_64` |
+| `x86_64-apple-darwin` | `macos-15` | `darwin-x86_64` |
 | `x86_64-pc-windows-msvc` | `windows-latest` | `windows-x86_64` |
 
 例如只构建 Mac：`targets: '["aarch64-apple-darwin","x86_64-apple-darwin"]'`。target 不能重复或为空。
+
+两个 Mac 任务各用一台 Apple Silicon runner 并行构建。Intel 包交叉编译为 `x86_64-apple-darwin`，构建脚本按 `TAURI_BUILD_TARGET` 选择产物。
+
+## Rust 编译缓存
+
+流程使用 [Swatinem/rust-cache](https://github.com/Swatinem/rust-cache) 缓存 `src-tauri` 的 Rust 依赖，按目标架构隔离。只有默认分支写入缓存。[不同标签不能互读缓存](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#restrictions-for-accessing-a-cache)，发布时会尝试复用默认分支的依赖，未命中时照常编译。
+
+在默认分支手动打包可生成缓存。应用也可以在默认分支的编译检查中使用相同的 Rust 工具链和缓存配置（`workspaces: src-tauri`、`shared-key: release-${{ matrix.target }}`、`cache-bin: false`），用 `tauri build --no-bundle --target <目标> -- --locked` 编译发行依赖。
 
 ## 项目构建契约
 
