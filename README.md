@@ -71,12 +71,12 @@ jobs:
 | Rust target | Runner | Updater 平台键 |
 | --- | --- | --- |
 | `aarch64-apple-darwin` | `macos-15` | `darwin-aarch64` |
-| `x86_64-apple-darwin` | `macos-15` | `darwin-x86_64` |
+| `x86_64-apple-darwin` | `macos-15-intel` | `darwin-x86_64` |
 | `x86_64-pc-windows-msvc` | `windows-latest` | `windows-x86_64` |
 
 例如只构建 Mac：`targets: '["aarch64-apple-darwin","x86_64-apple-darwin"]'`。target 不能重复或为空。
 
-两个 Mac 任务各用一台 Apple Silicon runner 并行构建。Intel 包交叉编译为 `x86_64-apple-darwin`，构建脚本按 `TAURI_BUILD_TARGET` 选择产物。
+两个 Mac 任务在对应架构的 runner 上并行原生构建。构建脚本按 `TAURI_BUILD_TARGET` 选择产物。
 
 ## Rust 编译缓存
 

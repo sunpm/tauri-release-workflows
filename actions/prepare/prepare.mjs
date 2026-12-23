@@ -2,7 +2,7 @@ import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const supported = new Map([
   ['aarch64-apple-darwin', { runner: 'macos-15', platform: 'darwin-aarch64' }],
-  ['x86_64-apple-darwin', { runner: 'macos-15', platform: 'darwin-x86_64' }],
+  ['x86_64-apple-darwin', { runner: 'macos-15-intel', platform: 'darwin-x86_64' }],
   ['x86_64-pc-windows-msvc', { runner: 'windows-latest', platform: 'windows-x86_64' }],
 ])
 const targets = JSON.parse(process.env.RELEASE_TARGETS)
